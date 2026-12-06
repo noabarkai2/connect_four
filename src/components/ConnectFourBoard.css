@@ -1,3 +1,18 @@
+/* ===== פריסה ===== */
+main {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: safe center;
+    gap: 14px;
+}
+
+main h1 {
+    margin: 0;
+}
+
+/* ===== הלוח ===== */
 .board {
     border-collapse: separate;
     border-spacing: 14px;
@@ -5,6 +20,7 @@
     border-radius: 24px;
     background: linear-gradient(145deg, #2f6fe4, #1a4fb8);
     box-shadow:
+            0 0 0 6px #142c86,
             0 25px 50px rgba(0, 0, 0, 0.5),
             inset 0 4px 8px rgba(255, 255, 255, 0.25),
             inset 0 -6px 10px rgba(0, 0, 0, 0.3);
@@ -12,24 +28,49 @@
 
 .board td {
     padding: 0;
+    cursor: pointer;
 }
 
+/* ===== החורים ===== */
 .cell {
-    width: 60px;
-    height: 55px;
+    border: none;
+    padding: 0;
+    cursor: pointer;
     border-radius: 50%;
     background-color: #0f1624;
     box-shadow:
             inset 0 6px 10px rgba(0, 0, 0, 0.7),
             0 2px 2px rgba(255, 255, 255, 0.2);
 }
-main{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
+
+/* ===== אסימונים: טבעת לכל הצבעים ===== */
+.disc-red, .disc-yellow, .disc-green, .disc-blue,
+.disc-purple, .disc-pink, .disc-orange {
+    box-shadow:
+            inset 0 0 0 6px rgba(0, 0, 0, 0.12),
+            inset 0 0 0 8px rgba(255, 255, 255, 0.2);
 }
-.new-game-btn{
+
+/* ===== אסימונים: ברק לכל צבע ===== */
+.disc-red    { background: radial-gradient(circle at 35% 30%, #ffaeae, #ff4b4b 45%, #bf3838); }
+.disc-yellow { background: radial-gradient(circle at 35% 30%, #ffeba9, #ffd23f 45%, #bf9e2f); }
+.disc-green  { background: radial-gradient(circle at 35% 30%, #9ce5b7, #22c55e 45%, #1a9446); }
+.disc-blue   { background: radial-gradient(circle at 35% 30%, #a7c7fb, #3b82f6 45%, #2c62b8); }
+.disc-purple { background: radial-gradient(circle at 35% 30%, #d8b2fb, #a855f7 45%, #7e40b9); }
+.disc-pink   { background: radial-gradient(circle at 35% 30%, #f6add1, #ec4899 45%, #b13673); }
+.disc-orange { background: radial-gradient(circle at 35% 30%, #fcc096, #f97316 45%, #bb5610); }
+
+/* ===== אסימונים מנצחים ===== */
+.cell.win {
+    box-shadow:
+            inset 0 0 0 6px rgba(0, 0, 0, 0.12),
+            0 0 0 4px white,
+            0 0 20px white;
+    animation: pulse 0.7s ease-in-out infinite alternate;
+}
+
+/* ===== כפתור ===== */
+.new-game-btn {
     font-family: 'Bungee', sans-serif;
     font-size: 22px;
     padding: 12px 32px;
@@ -38,21 +79,85 @@ main{
     border-radius: 999px;
     box-shadow: 0 6px 0 #1e3a8a;
     cursor: pointer;
-    transition: transform 0.1s;
+    transition: transform 0.1s, box-shadow 0.1s, filter 0.2s;
     margin-top: 10px;
 }
-.new-game-btn:hover{
+
+.new-game-btn:hover {
+    filter: brightness(1.1);
+}
+
+.new-game-btn:active {
     transform: translateY(4px);
     box-shadow: 0 2px 0 #1e3a8a;
 }
-h2{
+
+/* ===== הודעת ניצחון / תיקו ===== */
+h2 {
     font-family: 'Bungee', sans-serif;
     font-size: 20px;
     letter-spacing: 2px;
-    text-shadow: 3px 3px 0 #0000;
+    text-shadow: 0 3px 0 #1a4fb8;
     text-align: center;
     margin: 0;
 }
-.message{
+
+.message {
     min-height: 35px;
+    margin: 0;
+    line-height: 56px;
+    color: white;
+}
+
+.message.red    { color: #ff4b4b; }
+.message.yellow { color: #ffd23f; }
+.message.green  { color: #22c55e; }
+.message.blue   { color: #3b82f6; }
+.message.purple { color: #a855f7; }
+.message.pink   { color: #ec4899; }
+.message.orange { color: #f97316; }
+
+/* ===== גלולת התור ===== */
+.turn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    margin: 0;
+    padding: 10px 24px;
+    border-radius: 999px;
+    border: 2px solid white;
+    background: rgba(255, 255, 255, 0.06);
+    color: white;
+    font-family: 'Lilita One', sans-serif;
+    font-size: 24px;
+    text-transform: capitalize;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.turn-red    { border-color: #ff4b4b; box-shadow: 0 0 20px rgba(255, 75, 75, 0.4); }
+.turn-yellow { border-color: #ffd23f; box-shadow: 0 0 20px rgba(255, 210, 63, 0.4); }
+.turn-green  { border-color: #22c55e; box-shadow: 0 0 20px rgba(34, 197, 94, 0.4); }
+.turn-blue   { border-color: #3b82f6; box-shadow: 0 0 20px rgba(59, 130, 246, 0.4); }
+.turn-purple { border-color: #a855f7; box-shadow: 0 0 20px rgba(168, 85, 247, 0.4); }
+.turn-pink   { border-color: #ec4899; box-shadow: 0 0 20px rgba(236, 72, 153, 0.4); }
+.turn-orange { border-color: #f97316; box-shadow: 0 0 20px rgba(249, 115, 22, 0.4); }
+
+.turn-disc {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    animation: pop 0.3s ease;
+}
+
+/* ===== אנימציות ===== */
+@keyframes pop {
+    0%   { transform: scale(0); }
+    70%  { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+@keyframes pulse {
+    from { transform: scale(1); }
+    to   { transform: scale(1.08); }
 }

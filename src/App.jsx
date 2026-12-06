@@ -6,7 +6,6 @@ function App() {
 
   return (
     <>
-      <h1> Connect Four </h1>
       <ConnectFourBoard/>
     </>
   )
