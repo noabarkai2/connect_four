@@ -1,8 +1,12 @@
-import {useState} from "react";
+import {useState, useEffect} from "react";
 import './ConnectFourBoard.css'
 import GameSettings  from "./GameSettings.jsx";
-import COLORS  from "./colors.js";
 
+const MAX_CELL_SIZE = 60;
+const CELL_SPACING = 14;
+const SPACE_AROUND_BOARD = 300;
+const SIDE_SPACE = 80;
+const TURN_TIME = 10
 
 
 function ConnectFourBoard(){
@@ -28,7 +32,21 @@ function ConnectFourBoard(){
     const [winner, setWinner] = useState(null);
     const [player1Color, setPlayer1Color] = useState("red");
     const [player2Color, setPlayer2Color] = useState("yellow");
+    const [timeLeft, setTimeLeft] = useState(TURN_TIME);
 
+    useEffect(()=>{
+        if(winner || showSettings || isFull()) return;
+        if(timeLeft === 0){
+            setPlayer(player === player1Color? player2Color : player1Color)
+            setTimeLeft(TURN_TIME);
+            return;
+        }
+        const timer = setTimeout(()=>{
+            setTimeLeft(timeLeft-1);
+        },1000);
+
+        return()=>clearTimeout(timer)
+    }, [timeLeft, player, winner, showSettings])
 
     const handleClick = (collIndex) =>{
         console.log("click", collIndex, winner, board)
@@ -49,6 +67,7 @@ function ConnectFourBoard(){
             setWinner(player)
         }
         setPlayer(player === player1Color ? player2Color : player1Color)
+        setTimeLeft(TURN_TIME);
         setBoard(newBoard)
         }
         const checkWinner = (newBoard) => {
@@ -123,6 +142,7 @@ function ConnectFourBoard(){
         setWinner(null)
         setPlayer(player1Color)
         setShowSettings(false);
+        setTimeLeft(TURN_TIME);
     }
     const isFull=()=>{
         for (let i = 0; i < board.length; i++) {
@@ -135,8 +155,8 @@ function ConnectFourBoard(){
         return true
     }
     const cellSize = Math.min(
-        60, (window.innerHeight-300)/ board.length-14,
-        (window.innerWidth-80)/board[0].length-14)
+        MAX_CELL_SIZE, (window.innerHeight-SPACE_AROUND_BOARD)/ board.length - CELL_SPACING,
+        (window.innerWidth-SIDE_SPACE)/board[0].length - CELL_SPACING)
     return (
         <main>
             <h1> Connect Four </h1>
@@ -151,6 +171,7 @@ function ConnectFourBoard(){
                     <div className={`turn turn-${player}`}>
                         <div key={player} className={`turn-disc disc-${player}`}></div>
                         <span>{player}'s turn</span>
+                        <span className={`timer ${timeLeft <=3 ? "urgent" : ""}`}>{timeLeft}</span>
                     </div>
                 )
             }
@@ -167,7 +188,7 @@ function ConnectFourBoard(){
                 onStart={startGame}
             />)}
 
-            <table className="board">
+            <table className="board" style={{borderSpacing:CELL_SPACING}}>
                 <tbody>
                     {
                         board.map((row, rowIndex)=>{
