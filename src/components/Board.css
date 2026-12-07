@@ -1,0 +1,54 @@
+/* ===== הלוח ===== */
+.board {
+    border-collapse: separate;
+    margin: 0 auto;
+    border-radius: 24px;
+    background: linear-gradient(145deg, #2f6fe4, #1a4fb8);
+    box-shadow:
+            0 0 0 6px #142c86,
+            0 25px 50px rgba(0, 0, 0, 0.5),
+            inset 0 4px 8px rgba(255, 255, 255, 0.25),
+            inset 0 -6px 10px rgba(0, 0, 0, 0.3);
+}
+
+.board td {
+    padding: 0;
+}
+
+/* ===== החורים ===== */
+.cell {
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    border-radius: 50%;
+    background-color: #0f1624;
+    box-shadow:
+            inset 0 6px 10px rgba(0, 0, 0, 0.7),
+            0 2px 2px rgba(255, 255, 255, 0.2);
+}
+
+/* ===== אסימונים: טבעת לכל הצבעים ===== */
+.disc-red, .disc-yellow, .disc-green, .disc-blue,
+.disc-purple, .disc-pink, .disc-orange {
+    box-shadow:
+            inset 0 0 0 6px rgba(0, 0, 0, 0.12),
+            inset 0 0 0 8px rgba(255, 255, 255, 0.2);
+}
+
+/* ===== אסימונים: ברק לכל צבע ===== */
+.disc-red    { background: radial-gradient(circle at 35% 30%, #ffaeae, #ff4b4b 45%, #bf3838); }
+.disc-yellow { background: radial-gradient(circle at 35% 30%, #ffeba9, #ffd23f 45%, #bf9e2f); }
+.disc-green  { background: radial-gradient(circle at 35% 30%, #9ce5b7, #22c55e 45%, #1a9446); }
+.disc-blue   { background: radial-gradient(circle at 35% 30%, #a7c7fb, #3b82f6 45%, #2c62b8); }
+.disc-purple { background: radial-gradient(circle at 35% 30%, #d8b2fb, #a855f7 45%, #7e40b9); }
+.disc-pink   { background: radial-gradient(circle at 35% 30%, #f6add1, #ec4899 45%, #b13673); }
+.disc-orange { background: radial-gradient(circle at 35% 30%, #fcc096, #f97316 45%, #bb5610); }
+
+/* ===== אסימונים מנצחים ===== */
+.cell.win {
+    box-shadow:
+            inset 0 0 0 6px rgba(0, 0, 0, 0.12),
+            0 0 0 4px white,
+            0 0 20px white;
+    animation: pulse 0.7s ease-in-out infinite alternate;
+}

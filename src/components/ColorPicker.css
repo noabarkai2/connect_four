@@ -1,0 +1,34 @@
+.player-colors {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 20px;
+}
+
+.swatches {
+    display: flex;
+    gap: 10px;
+}
+
+.swatch {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.2s;
+}
+
+.swatch:hover:not(:disabled) {
+    transform: scale(1.12);
+}
+
+.swatch.selected {
+    border-color: white;
+}
+
+.swatch:disabled {
+    opacity: 0.2;
+    cursor: not-allowed;
+}

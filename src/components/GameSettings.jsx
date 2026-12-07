@@ -1,57 +1,34 @@
+import RangeSlider from "./RangeSlider.jsx";
+import GameButton from "./GameButton.jsx";
+import ColorPicker from "./ColorPicker.jsx";
 import './GameSettings.css'
-import COLORS from "./colors.js";
+
 function GameSettings(props) {
     return (
         <div className="overlay">
             <div className="setup">
                 <h2>Game Settings</h2>
                 <div className="settings">
-                        <label className="setting">
-                            <span>Rows <b>{props.rows}</b></span>
-                            <input type="range" min="4" max="10" value={props.rows}
-                            onChange={(e)=>props.setRows(Number(e.target.value))} />
-                            <div className="range-limits">
-                                <small>4</small>
-                                <small>10</small>
-                            </div>
-                        </label>
-                        <label className="setting">
-                            <span>Columns <b>{props.columns}</b></span>
-                            <input type="range" min="4" max="12" value={props.columns}
-                                   onChange={(e)=>props.setColumns(Number(e.target.value))} />
-                            <div className="range-limits">
-                                <small>4</small>
-                                <small>12</small>
-                            </div>
-                        </label>
-                        <div className="player-colors">
-                            <span>Payer 1</span>
-                            <div className="swatches">{
-                                COLORS.map((name)=>(
-                                    <button
-                                    key={name}
-                                    className={`swatch disc-${name} ${props.player1Color=== name? "selected": ""}`}
-                                    disabled={props.player2Color=== name}
-                                        onClick={()=>props.setPlayer1Color(name)}>
-                                    </button>
-                                ))
-                            }</div>
-                        </div>
-                        <div className="player-colors">
-                            <span>Player 2</span>
-                            <div className="swatches">{
-                                COLORS.map((name)=>(
-                                    <button
-                                    key={name}
-                                    className={`swatch disc-${name} ${props.player2Color=== name? "selected": ""}`}
-                                    disabled={props.player1Color=== name}
-                                    onClick={()=>props.setPlayer2Color(name)}>
-                                    </button>
-                                ))
-                            }</div>
-                        </div>
+                    <RangeSlider label="Rows"
+                                 value={props.rows}
+                                 min={4}
+                                 max={10}
+                                 onChange={props.setRows}/>
+                    <RangeSlider label="Column"
+                                 value={props.columns}
+                                 min={4}
+                                 max={12}
+                                 onChange={props.setColumns}/>
+                        <ColorPicker label="Player 1"
+                                     color={props.player1Color}
+                                     otherColor={props.player2Color}
+                                     onChange={props.setPlayer1Color}/>
+                    <ColorPicker label="Player 2"
+                                 color={props.player2Color}
+                                 otherColor={props.player1Color}
+                                 onChange={props.setPlayer2Color}/>
                     </div>
-                <button className="new-game-btn" onClick={props.onStart}>Start</button>
+                <GameButton text="Start" onClick={props.onStart}/>
             </div>
         </div>
     )

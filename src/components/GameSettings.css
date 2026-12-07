@@ -1,4 +1,4 @@
-/* ===== השכבה הכהה שמכסה את המסך ===== */
+/* ===== השכבה הכהה ===== */
 .overlay {
     position: fixed;
     inset: 0;
@@ -23,47 +23,18 @@
     box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
     color: white;
     font-family: 'Lilita One', sans-serif;
+    user-select: none;
     animation: modal-pop 0.3s ease;
 }
 
-/* ===== כל הגדרה (שורות / עמודות) ===== */
-.setting {
+/* ===== האזור של המחוונים והצבעים ===== */
+.settings {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    font-size: 20px;
+    gap: 18px;
 }
 
-.setting span {
-    display: flex;
-    justify-content: space-between;
-}
-
-.setting b {
-    font-weight: normal;
-    color: #f97316;
-}
-
-/* ===== המחוון ===== */
-.setting input[type="range"] {
-    width: 100%;
-    accent-color: #f97316;
-    cursor: pointer;
-}
-
-/* ===== המינימום והמקסימום מתחת למחוון ===== */
-.range-limits {
-    display: flex;
-    justify-content: space-between;
-    margin-top: -4px;
-}
-
-.range-limits small {
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.5);
-}
-
-/* ===== הכפתור start ===== */
+/* ===== הכפתור בתוך החלון ===== */
 .setup .new-game-btn {
     align-self: center;
 }
@@ -72,41 +43,4 @@
 @keyframes modal-pop {
     0%   { transform: scale(0.8); opacity: 0; }
     100% { transform: scale(1);   opacity: 1; }
-}
-.player-colors {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    font-size: 20px;
-}
-
-.swatches {
-    display: flex;
-    gap: 10px;
-}
-
-.swatch {
-    width: 34px;
-    height: 34px;
-    padding: 0;
-    border-radius: 50%;
-    border: 3px solid transparent;
-    cursor: pointer;
-    transition: transform 0.15s, opacity 0.2s;
-}
-
-.swatch:hover:not(:disabled) {
-    transform: scale(1.12);
-}
-
-.swatch.selected {
-    border-color: white;
-}
-
-.swatch:disabled {
-    opacity: 0.2;
-    cursor: not-allowed;
-}
-.setup .new-game-btn {
-    align-self: center;
 }

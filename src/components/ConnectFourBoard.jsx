@@ -1,12 +1,15 @@
 import {useState, useEffect} from "react";
 import './ConnectFourBoard.css'
 import GameSettings  from "./GameSettings.jsx";
+import ScoreBoard from "./ScoreBoard.jsx";
+import GameButton from "./GameButton.jsx";
+import Board from "./Board.jsx";
 
 const MAX_CELL_SIZE = 60;
 const CELL_SPACING = 14;
-const SPACE_AROUND_BOARD = 300;
+const SPACE_AROUND_BOARD = 340;
 const SIDE_SPACE = 80;
-const TURN_TIME = 10
+const TURN_TIME = 20
 
 
 function ConnectFourBoard(){
@@ -33,9 +36,11 @@ function ConnectFourBoard(){
     const [player1Color, setPlayer1Color] = useState("red");
     const [player2Color, setPlayer2Color] = useState("yellow");
     const [timeLeft, setTimeLeft] = useState(TURN_TIME);
+    const [player1Score, setPlayer1Score] = useState(0);
+    const [player2Score, setPlayer2Score] = useState(0);
 
     useEffect(()=>{
-        if(winner || showSettings || isFull()) return;
+        if(winner || showSettings || isFull(board)) return;
         if(timeLeft === 0){
             setPlayer(player === player1Color? player2Color : player1Color)
             setTimeLeft(TURN_TIME);
@@ -61,14 +66,33 @@ function ConnectFourBoard(){
         if(rowIndex === -1) return;
 
         const newBoard = [...board];
+        // const newBoard = board.map(row=> row.map(cell =>({...cell})))
         newBoard[rowIndex][collIndex].color  = player
 
         if(checkWinner(newBoard)){
             setWinner(player)
+            scoreCount(newBoard)
+        }else if(isFull(newBoard)){
+            scoreCount(newBoard)
         }
         setPlayer(player === player1Color ? player2Color : player1Color)
         setTimeLeft(TURN_TIME);
         setBoard(newBoard)
+        }
+        const scoreCount = (newBoard)=>{
+        let player1Count = 0;
+        let player2Count = 0;
+            for (let i = 0; i < newBoard.length ; i++) {
+                for (let j = 0; j < newBoard[i].length; j++) {
+                    if(newBoard[i][j].color === player1Color){
+                        player1Count++;
+                    }else if(newBoard[i][j].color === player2Color){
+                        player2Count++;
+                    }
+                }
+            }
+            setPlayer1Score(player1Score+player1Count);
+            setPlayer2Score(player2Score+player2Count)
         }
         const checkWinner = (newBoard) => {
             //row
@@ -144,10 +168,10 @@ function ConnectFourBoard(){
         setShowSettings(false);
         setTimeLeft(TURN_TIME);
     }
-    const isFull=()=>{
-        for (let i = 0; i < board.length; i++) {
-            for (let j = 0; j < board[i].length; j++) {
-                if(board[i][j].color === ""){
+    const isFull=(boardToCheck)=>{
+        for (let i = 0; i < boardToCheck.length; i++) {
+            for (let j = 0; j < boardToCheck[i].length; j++) {
+                if(boardToCheck[i][j].color === ""){
                     return false
                 }
             }
@@ -165,7 +189,7 @@ function ConnectFourBoard(){
                     <h2 className={`message ${winner}`}>
                         The winner is: {winner}
                     </h2>
-                ) : isFull() ? (
+                ) : isFull(board) ? (
                     <h2 className="message">It's a draw!</h2>
                 ) : (
                     <div className={`turn turn-${player}`}>
@@ -187,27 +211,17 @@ function ConnectFourBoard(){
                 setPlayer2Color={setPlayer2Color}
                 onStart={startGame}
             />)}
-
-            <table className="board" style={{borderSpacing:CELL_SPACING}}>
-                <tbody>
-                    {
-                        board.map((row, rowIndex)=>{
-                            return (
-                                <tr key={rowIndex}>
-                                    {row.map((cell, colIndex) => (
-                                        <td key={colIndex} >
-                                            <button className={`cell disc-${cell.color} ${cell.isWinning ? "win": ""}`}
-                                                    style={{width:cellSize, height:cellSize}}
-                                                    onClick={() => handleClick(colIndex)}></button>
-                                        </td>
-                                    ))}
-                                </tr>
-                            )
-                    })
-                    }
-                </tbody>
-            </table>
-            <button className="new-game-btn" onClick={()=>setShowSettings(true)}> new game</button>
+            <ScoreBoard
+                player1Color={player1Color}
+                player2Color={player2Color}
+                player1Score={player1Score}
+                player2Score={player2Score}
+            />
+            <Board board={board}
+                   cellSize={cellSize}
+                   spacing={CELL_SPACING}
+                   onColumnClick={handleClick}/>
+            <GameButton text="New Game" onClick={()=>setShowSettings(true)}/>
         </main>
     )
 

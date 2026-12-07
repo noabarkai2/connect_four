@@ -4,91 +4,14 @@ main {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: safe center;
+    justify-content: flex-start;
+    padding-top: 16px;
+    box-sizing: border-box;
     gap: 14px;
 }
 
 main h1 {
     margin: 0;
-}
-
-/* ===== הלוח ===== */
-.board {
-    border-collapse: separate;
-    margin: 0 auto;
-    border-radius: 24px;
-    background: linear-gradient(145deg, #2f6fe4, #1a4fb8);
-    box-shadow:
-            0 0 0 6px #142c86,
-            0 25px 50px rgba(0, 0, 0, 0.5),
-            inset 0 4px 8px rgba(255, 255, 255, 0.25),
-            inset 0 -6px 10px rgba(0, 0, 0, 0.3);
-}
-
-.board td {
-    padding: 0;
-    cursor: pointer;
-}
-
-/* ===== החורים ===== */
-.cell {
-    border: none;
-    padding: 0;
-    cursor: pointer;
-    border-radius: 50%;
-    background-color: #0f1624;
-    box-shadow:
-            inset 0 6px 10px rgba(0, 0, 0, 0.7),
-            0 2px 2px rgba(255, 255, 255, 0.2);
-}
-
-/* ===== אסימונים: טבעת לכל הצבעים ===== */
-.disc-red, .disc-yellow, .disc-green, .disc-blue,
-.disc-purple, .disc-pink, .disc-orange {
-    box-shadow:
-            inset 0 0 0 6px rgba(0, 0, 0, 0.12),
-            inset 0 0 0 8px rgba(255, 255, 255, 0.2);
-}
-
-/* ===== אסימונים: ברק לכל צבע ===== */
-.disc-red    { background: radial-gradient(circle at 35% 30%, #ffaeae, #ff4b4b 45%, #bf3838); }
-.disc-yellow { background: radial-gradient(circle at 35% 30%, #ffeba9, #ffd23f 45%, #bf9e2f); }
-.disc-green  { background: radial-gradient(circle at 35% 30%, #9ce5b7, #22c55e 45%, #1a9446); }
-.disc-blue   { background: radial-gradient(circle at 35% 30%, #a7c7fb, #3b82f6 45%, #2c62b8); }
-.disc-purple { background: radial-gradient(circle at 35% 30%, #d8b2fb, #a855f7 45%, #7e40b9); }
-.disc-pink   { background: radial-gradient(circle at 35% 30%, #f6add1, #ec4899 45%, #b13673); }
-.disc-orange { background: radial-gradient(circle at 35% 30%, #fcc096, #f97316 45%, #bb5610); }
-
-/* ===== אסימונים מנצחים ===== */
-.cell.win {
-    box-shadow:
-            inset 0 0 0 6px rgba(0, 0, 0, 0.12),
-            0 0 0 4px white,
-            0 0 20px white;
-    animation: pulse 0.7s ease-in-out infinite alternate;
-}
-
-/* ===== כפתור ===== */
-.new-game-btn {
-    font-family: 'Bungee', sans-serif;
-    font-size: 22px;
-    padding: 12px 32px;
-    background-color: #f97316;
-    border: none;
-    border-radius: 999px;
-    box-shadow: 0 6px 0 #1e3a8a;
-    cursor: pointer;
-    transition: transform 0.1s, box-shadow 0.1s, filter 0.2s;
-    margin-top: 10px;
-}
-
-.new-game-btn:hover {
-    filter: brightness(1.1);
-}
-
-.new-game-btn:active {
-    transform: translateY(4px);
-    box-shadow: 0 2px 0 #1e3a8a;
 }
 
 /* ===== הודעת ניצחון / תיקו ===== */
@@ -103,7 +26,6 @@ h2 {
 
 .message {
     min-height: 35px;
-    margin: 0;
     line-height: 56px;
     color: white;
 }
@@ -120,16 +42,14 @@ h2 {
 .turn {
     display: flex;
     align-items: center;
-    gap: 12px;
-    width: fit-content;
-    margin: 0;
-    padding: 10px 24px;
+    gap: 8px;
+    padding: 6px 16px;
     border-radius: 999px;
     border: 2px solid white;
     background: rgba(255, 255, 255, 0.06);
     color: white;
     font-family: 'Lilita One', sans-serif;
-    font-size: 24px;
+    font-size: 18px;
     text-transform: capitalize;
     transition: border-color 0.3s, box-shadow 0.3s;
 }
@@ -143,10 +63,25 @@ h2 {
 .turn-orange { border-color: #f97316; box-shadow: 0 0 20px rgba(249, 115, 22, 0.4); }
 
 .turn-disc {
-    width: 28px;
-    height: 28px;
+    width: 20px;
+    height: 20px;
     border-radius: 50%;
     animation: pop 0.3s ease;
+}
+
+/* ===== הטיימר ===== */
+.timer {
+    min-width: 28px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    font-size: 15px;
+    text-align: center;
+}
+
+.timer.urgent {
+    background: #ff4b4b;
+    animation: pulse 0.5s ease-in-out infinite alternate;
 }
 
 /* ===== אנימציות ===== */
@@ -159,17 +94,4 @@ h2 {
 @keyframes pulse {
     from { transform: scale(1); }
     to   { transform: scale(1.08); }
-}
-.timer {
-    min-width: 36px;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.12);
-    font-size: 20px;
-    text-align: center;
-}
-
-.timer.urgent {
-    background: #ff4b4b;
-    animation: pulse 0.5s ease-in-out infinite alternate;
 }
