@@ -14,7 +14,14 @@
 .board td {
     padding: 0;
 }
-
+.board.game-over{
+    pointer-events: none;
+}
+.board.has-winner .cell:not(.win){
+    /*opacity: 0.6;*/
+    filter:brightness(0.6);
+    transition: filter 0.4s;
+}
 /* ===== החורים ===== */
 .cell {
     border: none;
@@ -26,7 +33,10 @@
             inset 0 6px 10px rgba(0, 0, 0, 0.7),
             0 2px 2px rgba(255, 255, 255, 0.2);
 }
-
+.cell:hover {
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.7),
+    0 0 0 3px rgba(255, 255, 255, 0.35)
+}
 /* ===== אסימונים: טבעת לכל הצבעים ===== */
 .disc-red, .disc-yellow, .disc-green, .disc-blue,
 .disc-purple, .disc-pink, .disc-orange {

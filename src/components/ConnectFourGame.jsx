@@ -1,5 +1,5 @@
 import {useState, useEffect} from "react";
-import './ConnectFourBoard.css'
+import './ConnectFourGame.css'
 import GameSettings  from "./GameSettings.jsx";
 import ScoreBoard from "./ScoreBoard.jsx";
 import GameButton from "./GameButton.jsx";
@@ -7,12 +7,13 @@ import Board from "./Board.jsx";
 
 const MAX_CELL_SIZE = 60;
 const CELL_SPACING = 14;
-const SPACE_AROUND_BOARD = 340;
+const SPACE_AROUND_BOARD = 330;
 const SIDE_SPACE = 80;
 const TURN_TIME = 20
+const DROP_SPEED = 40;
 
 
-function ConnectFourBoard(){
+function ConnectFourGame(){
     const [rows, setRows] = useState(6);
     const [columns, setColumns] = useState(7);
     const[showSettings, setShowSettings] = useState(true);
@@ -38,9 +39,11 @@ function ConnectFourBoard(){
     const [timeLeft, setTimeLeft] = useState(TURN_TIME);
     const [player1Score, setPlayer1Score] = useState(0);
     const [player2Score, setPlayer2Score] = useState(0);
+    const[isDropping, setIsDropping] = useState(false);
+
 
     useEffect(()=>{
-        if(winner || showSettings || isFull(board)) return;
+        if(winner || showSettings || isDropping || isFull(board)) return;
         if(timeLeft === 0){
             setPlayer(player === player1Color? player2Color : player1Color)
             setTimeLeft(TURN_TIME);
@@ -51,11 +54,32 @@ function ConnectFourBoard(){
         },1000);
 
         return()=>clearTimeout(timer)
-    }, [timeLeft, player, winner, showSettings])
+    }, [timeLeft, player, winner, showSettings, isDropping])
 
+    const dropDisc =(currentBoard, row, targetRow, col) =>{
+        const newBoard = [...currentBoard];
+        if(row>0){
+            newBoard[row-1][col].color = ""
+        }
+        newBoard[row][col].color = player;
+        if(row<targetRow){
+            setBoard(newBoard);
+            setTimeout(()=> dropDisc(newBoard, row+1, targetRow, col), DROP_SPEED);
+            return;
+        }
+        if(checkWinner(newBoard)){
+            setWinner(player);
+            scoreCount(newBoard);
+        }else if(isFull(newBoard)){
+            scoreCount(newBoard);
+        }
+        setBoard(newBoard);
+        setPlayer(player === player1Color? player2Color : player1Color);
+        setTimeLeft(TURN_TIME);
+        setIsDropping(false);
+    }
     const handleClick = (collIndex) =>{
-        console.log("click", collIndex, winner, board)
-        if(winner !== null ) return;
+        if(winner !== null || isDropping) return;
         let rowIndex = -1;
         for(let r = board.length-1; r >= 0; r--){
             if(board[r][collIndex].color === "" ){
@@ -65,19 +89,8 @@ function ConnectFourBoard(){
         }
         if(rowIndex === -1) return;
 
-        const newBoard = [...board];
-        // const newBoard = board.map(row=> row.map(cell =>({...cell})))
-        newBoard[rowIndex][collIndex].color  = player
-
-        if(checkWinner(newBoard)){
-            setWinner(player)
-            scoreCount(newBoard)
-        }else if(isFull(newBoard)){
-            scoreCount(newBoard)
-        }
-        setPlayer(player === player1Color ? player2Color : player1Color)
-        setTimeLeft(TURN_TIME);
-        setBoard(newBoard)
+        setIsDropping(true);
+        dropDisc(board, 0, rowIndex, collIndex);
         }
         const scoreCount = (newBoard)=>{
         let player1Count = 0;
@@ -220,10 +233,13 @@ function ConnectFourBoard(){
             <Board board={board}
                    cellSize={cellSize}
                    spacing={CELL_SPACING}
-                   onColumnClick={handleClick}/>
-            <GameButton text="New Game" onClick={()=>setShowSettings(true)}/>
+                   onColumnClick={handleClick} g
+                   gameOver={winner !== null || isFull(board)}
+                   hasWinner={winner !== null}
+                    />
+            <GameButton text="New Game" onClick={()=>setShowSettings(true)} disabled={isDropping}/>
         </main>
     )
 
 }
- export default ConnectFourBoard;
+ export default ConnectFourGame;

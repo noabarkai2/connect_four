@@ -1,7 +1,7 @@
 import './Board.css'
 function Board(props){
     return(
-        <table className="board" style={{borderSpacing:props.spacing}}>
+        <table className={`board ${props.gameOver ? "game-over" : ""} ${props.hasWinner ? "has-winner" : ""}`} style={{borderSpacing:props.spacing}}>
             <tbody>
             {
                 props.board.map((row, rowIndex)=>{
