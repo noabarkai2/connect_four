@@ -40,6 +40,7 @@ function ConnectFourGame(){
     const [player1Score, setPlayer1Score] = useState(0);
     const [player2Score, setPlayer2Score] = useState(0);
     const[isDropping, setIsDropping] = useState(false);
+    const [vsComputer, setVsComputer] = useState(false);
 
 
     useEffect(()=>{
@@ -78,6 +79,16 @@ function ConnectFourGame(){
         setTimeLeft(TURN_TIME);
         setIsDropping(false);
     }
+    const chooseColumnComputer = ()=>{
+        const availableColumns = [];
+        for (let col = 0; col < board[0].length; col++) {
+            if (board[0][col].color === ""){
+                availableColumns.push(col);
+            }
+        }
+        const chosenIndex = Math.floor(Math.random() * availableColumns.length);
+        return availableColumns[chosenIndex];
+    }
     const handleClick = (collIndex) =>{
         if(winner !== null || isDropping) return;
         let rowIndex = -1;
@@ -107,6 +118,16 @@ function ConnectFourGame(){
             setPlayer1Score(player1Score+player1Count);
             setPlayer2Score(player2Score+player2Count)
         }
+        useEffect(()=>{
+            if(!vsComputer || player !== player2Color || winner !== null ||
+                isFull(board) || isDropping ||showSettings) return;
+            const timer = setTimeout(()=>{
+                const chosenCol = chooseColumnComputer()
+                handleClick(chosenCol)
+            }, 500);
+            return()=>clearTimeout(timer)
+        },[player, vsComputer, winner, isDropping, showSettings])
+
         const checkWinner = (newBoard) => {
             //row
             for (let i = 0; i < newBoard.length; i++) {
@@ -223,6 +244,8 @@ function ConnectFourGame(){
                 player2Color={player2Color}
                 setPlayer2Color={setPlayer2Color}
                 onStart={startGame}
+                vsComputer={vsComputer}
+                setVsComputer={setVsComputer}
             />)}
             <ScoreBoard
                 player1Color={player1Color}
@@ -233,8 +256,8 @@ function ConnectFourGame(){
             <Board board={board}
                    cellSize={cellSize}
                    spacing={CELL_SPACING}
-                   onColumnClick={handleClick} g
-                   gameOver={winner !== null || isFull(board)}
+                   onColumnClick={handleClick}
+                   locked={winner !== null || isFull(board) ||(vsComputer && player === player2Color)}
                    hasWinner={winner !== null}
                     />
             <GameButton text="New Game" onClick={()=>setShowSettings(true)} disabled={isDropping}/>

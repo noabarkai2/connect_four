@@ -14,7 +14,7 @@
 .board td {
     padding: 0;
 }
-.board.game-over{
+.board.locked{
     pointer-events: none;
 }
 .board.has-winner .cell:not(.win){

@@ -1,6 +1,7 @@
 import RangeSlider from "./RangeSlider.jsx";
 import GameButton from "./GameButton.jsx";
 import ColorPicker from "./ColorPicker.jsx";
+import ModeToggle from "./ModeToggle.jsx";
 import './GameSettings.css'
 
 function GameSettings(props) {
@@ -9,6 +10,8 @@ function GameSettings(props) {
             <div className="setup">
                 <h2>Game Settings</h2>
                 <div className="settings">
+                    <ModeToggle  vsComputer={props.vsComputer}
+                                 onChange={props.setVsComputer}/>
                     <RangeSlider label="Rows"
                                  value={props.rows}
                                  min={4}
