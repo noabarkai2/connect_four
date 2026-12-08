@@ -79,9 +79,26 @@ function ConnectFourGame(){
         setTimeLeft(TURN_TIME);
         setIsDropping(false);
     }
-    const chooseColumnComputer = ()=>{
-        const availableColumns = [];
+    const findWinningColumn = (color)=>{
         for (let col = 0; col < board[0].length; col++) {
+            const rowIndex = findRow(board,col)
+            if(rowIndex === -1) continue;
+            const copy = board.map(row=> row.map(cell=>({...cell})))
+            copy[rowIndex][col].color = color
+            if(checkWinner(copy)) return col;
+        }
+        return -1;
+    }
+    const chooseColumnComputer = ()=>{
+        const cols = board[0].length
+       const winCol = findWinningColumn(player2Color);
+        if (winCol !== -1) return winCol;
+        const blockCol = findWinningColumn(player1Color);
+        if (blockCol !== -1) return blockCol;
+        const availableColumns = [];
+        const middleCol = Math.floor(cols/2);
+        if(board[0][middleCol].color === "") return middleCol;
+        for (let col = 0; col < cols; col++) {
             if (board[0][col].color === ""){
                 availableColumns.push(col);
             }
@@ -89,8 +106,7 @@ function ConnectFourGame(){
         const chosenIndex = Math.floor(Math.random() * availableColumns.length);
         return availableColumns[chosenIndex];
     }
-    const handleClick = (collIndex) =>{
-        if(winner !== null || isDropping) return;
+    const findRow = (board, collIndex)=>{
         let rowIndex = -1;
         for(let r = board.length-1; r >= 0; r--){
             if(board[r][collIndex].color === "" ){
@@ -98,6 +114,11 @@ function ConnectFourGame(){
                 break
             }
         }
+        return rowIndex;
+    }
+    const handleClick = (collIndex) =>{
+        if(winner !== null || isDropping) return;
+        const rowIndex = findRow(board, collIndex);
         if(rowIndex === -1) return;
 
         setIsDropping(true);
