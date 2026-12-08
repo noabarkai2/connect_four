@@ -1,12 +1,12 @@
 
 import './App.css'
-import ConnectFourGame from "./components/ConnectFourGame.jsx";
+import Game from "./components/Game.jsx";
 
 function App() {
 
   return (
     <>
-      <ConnectFourGame/>
+      <Game/>
     </>
   )
 }
