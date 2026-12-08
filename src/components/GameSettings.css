@@ -14,9 +14,9 @@
 .setup {
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    gap: 16px;
     width: min(360px, 90vw);
-    padding: 28px 32px;
+    padding: 20px 28px;
     border-radius: 24px;
     background: #141b33;
     border: 1px solid rgba(255, 255, 255, 0.12);
@@ -25,13 +25,15 @@
     font-family: 'Lilita One', sans-serif;
     user-select: none;
     animation: modal-pop 0.3s ease;
+    max-height: 90vh;
+    overflow-y: auto;
 }
 
 /* ===== האזור של המחוונים והצבעים ===== */
 .settings {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 14px;
 }
 
 /* ===== הכפתור בתוך החלון ===== */
@@ -39,8 +41,38 @@
     align-self: center;
 }
 
+.sliders {
+    display: flex;
+    gap: 20px;
+}
+
+.sliders .setting {
+    flex: 1;
+}
+
+/* קו דק שמפריד בין החלקים */
+.divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* כותרת קטנה ואפורה מעל כל חלק */
+.section-title {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+    margin-bottom: -8px;
+}
+
 /* ===== אנימציית פתיחה ===== */
 @keyframes modal-pop {
-    0%   { transform: scale(0.8); opacity: 0; }
-    100% { transform: scale(1);   opacity: 1; }
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
 }

@@ -83,6 +83,11 @@ h2 {
     background: #ff4b4b;
     animation: pulse 0.5s ease-in-out infinite alternate;
 }
+.buttons{
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
 
 /* ===== אנימציות ===== */
 @keyframes pop {

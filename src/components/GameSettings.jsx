@@ -10,30 +10,41 @@ function GameSettings(props) {
             <div className="setup">
                 <h2>Game Settings</h2>
                 <div className="settings">
-                    <ModeToggle  vsComputer={props.vsComputer}
-                                 onChange={props.setVsComputer}/>
-                    <RangeSlider label="Rows"
-                                 value={props.rows}
-                                 min={4}
-                                 max={10}
-                                 onChange={props.setRows}/>
-                    <RangeSlider label="Column"
-                                 value={props.columns}
-                                 min={4}
-                                 max={12}
-                                 onChange={props.setColumns}/>
-                        <ColorPicker label="Player 1"
-                                     color={props.player1Color}
-                                     otherColor={props.player2Color}
-                                     onChange={props.setPlayer1Color}/>
+                    <ModeToggle vsComputer={props.vsComputer}
+                                onChange={props.setVsComputer}/>
+
+                    <div className="divider"></div>
+                    <div className="section-title">Board size</div>
+
+                    <div className="sliders">
+                        <RangeSlider label="Rows"
+                                     value={props.rows}
+                                     min={4}
+                                     max={10}
+                                     onChange={props.setRows}/>
+                        <RangeSlider label="Column"
+                                     value={props.columns}
+                                     min={4}
+                                     max={12}
+                                     onChange={props.setColumns}/>
+                    </div>
+
+                    <div className="divider"></div>
+                    <div className="section-title">Colors</div>
+
+                    <ColorPicker label="Player 1"
+                                 color={props.player1Color}
+                                 otherColor={props.player2Color}
+                                 onChange={props.setPlayer1Color}/>
                     <ColorPicker label="Player 2"
                                  color={props.player2Color}
                                  otherColor={props.player1Color}
                                  onChange={props.setPlayer2Color}/>
-                    </div>
+                </div>
                 <GameButton text="Start" onClick={props.onStart}/>
             </div>
         </div>
     )
 }
+
 export default GameSettings;
