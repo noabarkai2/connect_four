@@ -1,4 +1,3 @@
-/* ===== השכבה הכהה ===== */
 .overlay {
     position: fixed;
     inset: 0;
@@ -10,10 +9,10 @@
     z-index: 10;
 }
 
-/* ===== הכרטיס ===== */
 .setup {
     display: flex;
     flex-direction: column;
+    position: relative;
     gap: 16px;
     width: min(360px, 90vw);
     padding: 20px 28px;
@@ -29,14 +28,12 @@
     overflow-y: auto;
 }
 
-/* ===== האזור של המחוונים והצבעים ===== */
 .settings {
     display: flex;
     flex-direction: column;
     gap: 14px;
 }
 
-/* ===== הכפתור בתוך החלון ===== */
 .setup .new-game-btn {
     align-self: center;
 }
@@ -50,13 +47,12 @@
     flex: 1;
 }
 
-/* קו דק שמפריד בין החלקים */
+
 .divider {
     height: 1px;
     background: rgba(255, 255, 255, 0.1);
 }
 
-/* כותרת קטנה ואפורה מעל כל חלק */
 .section-title {
     font-size: 13px;
     letter-spacing: 2px;
@@ -65,7 +61,32 @@
     margin-bottom: -8px;
 }
 
-/* ===== אנימציית פתיחה ===== */
+.close-btn{
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    background: transparent;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.close-btn:hover{
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+}
+
 @keyframes modal-pop {
     0% {
         transform: scale(0.8);

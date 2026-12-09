@@ -8,6 +8,7 @@ function GameSettings(props) {
     return (
         <div className="overlay">
             <div className="setup">
+                <button className="close-btn" onClick={props.onClose}>x</button>
                 <h2>Game Settings</h2>
                 <div className="settings">
                     <ModeToggle vsComputer={props.vsComputer}
@@ -22,7 +23,7 @@ function GameSettings(props) {
                                      min={4}
                                      max={10}
                                      onChange={props.setRows}/>
-                        <RangeSlider label="Column"
+                        <RangeSlider label="Columns"
                                      value={props.columns}
                                      min={4}
                                      max={12}
@@ -32,14 +33,17 @@ function GameSettings(props) {
                     <div className="divider"></div>
                     <div className="section-title">Colors</div>
 
-                    <ColorPicker label="Player 1"
+                    <ColorPicker label={props.vsComputer ? "Your color" : "Player 1"}
                                  color={props.player1Color}
                                  otherColor={props.player2Color}
-                                 onChange={props.setPlayer1Color}/>
-                    <ColorPicker label="Player 2"
-                                 color={props.player2Color}
-                                 otherColor={props.player1Color}
-                                 onChange={props.setPlayer2Color}/>
+                                 onChange={props.setPlayer1Color}
+                                 hideOther={props.vsComputer}/>
+                    {!props.vsComputer && (
+                        <ColorPicker label="Player 2"
+                                     color={props.player2Color}
+                                     otherColor={props.player1Color}
+                                     onChange={props.setPlayer2Color}/>)}
+
                 </div>
                 <GameButton text="Start" onClick={props.onStart}/>
             </div>

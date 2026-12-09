@@ -5,7 +5,7 @@ function ColorPicker(props) {
         <div className="player-colors">
             <span>{props.label}</span>
             <div className="swatches">{
-                COLORS.map((name)=>(
+                COLORS.filter(name=>!(props.hideOther && name === props.otherColor)).map((name)=>(
                     <button
                         key={name}
                         className={`swatch disc-${name} ${props.color === name? "selected": ""}`}

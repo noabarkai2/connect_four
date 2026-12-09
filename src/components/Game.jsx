@@ -5,9 +5,9 @@ import ScoreBoard from "./ScoreBoard.jsx";
 import GameButton from "./GameButton.jsx";
 import Board from "./Board.jsx";
 
-const MAX_CELL_SIZE = 60;
+const MAX_CELL_SIZE = 70;
 const CELL_SPACING = 14;
-const SPACE_AROUND_BOARD = 330;
+const SPACE_AROUND_BOARD = 350;
 const SIDE_SPACE = 80;
 const TURN_TIME = 20
 const DROP_SPEED = 40;
@@ -42,6 +42,8 @@ function Game() {
     const [isDropping, setIsDropping] = useState(false);
     const [player1Score, setPlayer1Score] = useState(0);
     const [player2Score, setPlayer2Score] = useState(0);
+    const [saveSettings, setSaveSettings] = useState(
+        {rows, columns, player1Color, player2Color,vsComputer});
 
     const findRow = (board, collIndex) => {
         let rowIndex = -1;
@@ -130,7 +132,23 @@ function Game() {
         }
         return false;
     }
-
+    const startNewSetting = ()=>{
+        setPlayer1Score(0);
+        setPlayer2Score(0);
+        startGame()
+    }
+    const openSettings = () => {
+        setSaveSettings({rows, columns, player1Color, player2Color, vsComputer});
+        setShowSettings(true)
+    }
+    const cancelSettings = () => {
+        setRows(saveSettings.rows);
+        setColumns(saveSettings.columns);
+        setPlayer1Color(saveSettings.player1Color);
+        setPlayer2Color(saveSettings.player2Color);
+        setVsComputer(saveSettings.vsComputer);
+        setShowSettings(false);
+    }
 
     const startGame = () => {
         setBoard(createBoard)
@@ -185,52 +203,15 @@ function Game() {
         setPlayer2Score(player2Score + player2Count)
     }
 
-    const findWinningColumn = (color) => {
-        for (let col = 0; col < board[0].length; col++) {
-            const rowIndex = findRow(board, col)
+    const findWinningColumn = (boardToCheck, color) => {
+        for (let col = 0; col < boardToCheck[0].length; col++) {
+            const rowIndex = findRow(boardToCheck, col)
             if (rowIndex === -1) continue;
-            const copy = board.map(row => row.map(cell => ({...cell})))
+            const copy = boardToCheck.map(row => row.map(cell => ({...cell})))
             copy[rowIndex][col].color = color
             if (checkWinner(copy)) return col;
         }
         return -1;
-    }
-    const chooseColumnComputer = () => {
-        const cols = board[0].length
-
-        const winCol = findWinningColumn(player2Color);
-        if (winCol !== -1) return winCol;
-
-        const blockCol = findWinningColumn(player1Color);
-        if (blockCol !== -1) return blockCol;
-
-        let bestCol = -1;
-        let bestScore = -1;
-        const middleCol = Math.floor(cols / 2);
-
-        for (let col = 0; col <cols ; col++) {
-            const row = findRow(board, col);
-            if(row === -1) continue;
-
-            const score = countNeighbors(board, row, col, player2Color);
-
-            if(score > bestScore){
-                bestScore = score;
-                bestCol = col;
-            }else if(score === bestScore &&
-                Math.abs(col-middleCol) < Math.abs(bestCol - middleCol)){
-                bestCol = col;
-            }
-        }
-
-        const availableColumns = [];
-        for (let col = 0; col < cols; col++) {
-            if (board[0][col].color === "") {
-                availableColumns.push(col);
-            }
-        }
-        const chosenIndex = Math.floor(Math.random() * availableColumns.length);
-        return availableColumns[chosenIndex];
     }
     const countNeighbors = (board, row, col, color) =>{
         let count = 0;
@@ -245,6 +226,53 @@ function Game() {
         }
         return count;
     }
+    const chooseColumnComputer = () => {
+        const cols = board[0].length
+
+        const winCol = findWinningColumn(board, player2Color);
+        if (winCol !== -1) return winCol;
+
+        const blockCol = findWinningColumn(board, player1Color);
+        if (blockCol !== -1) return blockCol;
+
+        let bestCol = -1;
+        let bestScore = -1;
+        const middleCol = Math.floor(cols / 2);
+
+        for (let col = 0; col <cols ; col++) {
+            const row = findRow(board, col);
+            if(row === -1) continue;
+            // אם המהלך מסוכן כלומר אם המחשב ישים במקום הזה אז בתור הבא
+            // השחקן יכול  לנצח אז מדלגים על בחירת העמודה הזו
+            const afterMove = board.map(r=> r.map(cell => ({...cell})));
+            afterMove[row][col].color = player2Color;
+            if(findWinningColumn(afterMove, player1Color) !== -1) {
+                console.log("Dangerous colum, skipping:" , col+1);
+                continue;
+            }
+
+            const score = countNeighbors(board, row, col, player2Color);
+
+            if(score > bestScore){
+                bestScore = score;
+                bestCol = col;
+            }else if(score === bestScore &&
+                Math.abs(col-middleCol) < Math.abs(bestCol - middleCol)){
+                bestCol = col;
+            }
+        }
+        if(bestCol !== -1) return  bestCol;
+
+        const availableColumns = [];
+        for (let col = 0; col < cols; col++) {
+            if (board[0][col].color === "") {
+                availableColumns.push(col);
+            }
+        }
+        const chosenIndex = Math.floor(Math.random() * availableColumns.length);
+        return availableColumns[chosenIndex];
+    }
+
 
     useEffect(() => {
         if (winner || showSettings || isDropping || isFull(board)) return;
@@ -274,21 +302,24 @@ function Game() {
         MAX_CELL_SIZE,
         (window.innerHeight - SPACE_AROUND_BOARD) / board.length - CELL_SPACING,
         (window.innerWidth - SIDE_SPACE) / board[0].length - CELL_SPACING)
-
+    const isComputerTurn = vsComputer && player === player2Color;
+    const computerWon = vsComputer && winner === player2Color;
     return (
         <main>
             <h1> Connect Four </h1>
             {
                 winner ? (
                     <h2 className={`message ${winner}`}>
-                        The winner is: {winner}
+                        {vsComputer ? (computerWon ? "Computer wins!" : "You win!") :
+                            `The winner is: ${winner}`}
                     </h2>
                 ) : isFull(board) ? (
                     <h2 className="message">It's a draw!</h2>
                 ) : (
                     <div className={`turn turn-${player}`}>
                         <div key={player} className={`turn-disc disc-${player}`}></div>
-                        <span>{player}'s turn</span>
+                        <span>{isComputerTurn ? "Computer is thinking... " :
+                            vsComputer ? "Your turn" :`${player}'s turn`}</span>
                         <span className={`timer ${timeLeft <= 3 ? "urgent" : ""}`}>{timeLeft}</span>
                     </div>
                 )
@@ -303,9 +334,10 @@ function Game() {
                     setPlayer1Color={setPlayer1Color}
                     player2Color={player2Color}
                     setPlayer2Color={setPlayer2Color}
-                    onStart={startGame}
                     vsComputer={vsComputer}
                     setVsComputer={setVsComputer}
+                    onStart={startNewSetting}
+                    onClose={cancelSettings}
                 />)}
             <ScoreBoard
                 player1Color={player1Color}
@@ -317,7 +349,7 @@ function Game() {
                    cellSize={cellSize}
                    spacing={CELL_SPACING}
                    onColumnClick={handleClick}
-                   locked={winner !== null || isFull(board) || (vsComputer && player === player2Color)}
+                   locked={winner !== null || isFull(board) || isComputerTurn}
                    hasWinner={winner !== null}
             />
             <div className="buttons">
@@ -325,7 +357,7 @@ function Game() {
                         onClick={startGame}/>
 
             <GameButton text="Settings"
-                        onClick={() => setShowSettings(true)}
+                        onClick={openSettings}
                         disabled={isDropping}
                         secondary={true}/>
 
