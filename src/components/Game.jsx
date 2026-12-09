@@ -213,6 +213,17 @@ function Game() {
         }
         return -1;
     }
+    const countWiningColumns = (boardToCheck, color) => {
+        let count = 0;
+        for (let col = 0; col < boardToCheck[0].length; col++) {
+            const rowIndex = findRow(boardToCheck, col)
+            if (rowIndex === -1) continue;
+            const copy = boardToCheck.map(row => row.map(cell => ({...cell})))
+            copy[rowIndex][col].color = color
+            if (checkWinner(copy)) count++;
+        }
+        return count;
+    }
     const countNeighbors = (board, row, col, color) =>{
         let count = 0;
         for (let dr = -1; dr <1 ; dr++) {
@@ -235,6 +246,18 @@ function Game() {
         const blockCol = findWinningColumn(board, player1Color);
         if (blockCol !== -1) return blockCol;
 
+        // בדיקת איום כפול- אם השחקן ישים בעמודה מסויימת האם יהיה לו 2 אופציות לנצח או יותר
+        for (let col = 0; col < cols ; col++) {
+           const rowIndex = findRow(board, col);
+           if (rowIndex === -1) continue;
+           const afterHuman = board.map(r=>r.map(cell => ({...cell})))
+            afterHuman[rowIndex][col].color = player1Color;
+           if(countWiningColumns(afterHuman, player1Color) >= 2) {
+               const afterMove = board.map(r=>r.map(cell => ({...cell})));
+               afterMove[rowIndex][col].color = player2Color;
+               if(findWinningColumn(afterMove, player1Color) === -1)return col;
+           }
+        }
         let bestCol = -1;
         let bestScore = -1;
         const middleCol = Math.floor(cols / 2);
