@@ -4,6 +4,7 @@ import GameSettings from "./GameSettings.jsx";
 import ScoreBoard from "./ScoreBoard.jsx";
 import GameButton from "./GameButton.jsx";
 import Board from "./Board.jsx";
+import FeaturesInfo from "./FeaturesInfo.jsx";
 
 const MAX_CELL_SIZE = 70;
 const CELL_SPACING = 14;
@@ -17,10 +18,11 @@ function Game() {
 
     const [rows, setRows] = useState(6);
     const [columns, setColumns] = useState(7);
-    const [showSettings, setShowSettings] = useState(true);
+    const [showSettings, setShowSettings] = useState(false);
     const [vsComputer, setVsComputer] = useState(false);
     const [player1Color, setPlayer1Color] = useState("red");
     const [player2Color, setPlayer2Color] = useState("yellow");
+    const [showInfo, setShowInfo] = useState(true);
 
     const createBoard = () => {
         const tempBoard = [];
@@ -298,7 +300,7 @@ function Game() {
 
 
     useEffect(() => {
-        if (winner || showSettings || isDropping || isFull(board)) return;
+        if (winner || showSettings || showInfo || isDropping || isFull(board)) return;
         if (timeLeft === 0) {
             setPlayer(player === player1Color ? player2Color : player1Color)
             setTimeLeft(TURN_TIME);
@@ -309,16 +311,16 @@ function Game() {
         }, 1000);
 
         return () => clearTimeout(timer)
-    }, [timeLeft, player, winner, showSettings, isDropping])
+    }, [timeLeft, player, winner, showSettings, showInfo, isDropping])
     useEffect(() => {
         if (!vsComputer || player !== player2Color || winner !== null ||
-            isFull(board) || isDropping || showSettings) return;
+            isFull(board) || isDropping || showSettings || showInfo) return;
         const timer = setTimeout(() => {
             const chosenCol = chooseColumnComputer()
             handleClick(chosenCol)
-        }, 500);
+        }, 3000);
         return () => clearTimeout(timer)
-    }, [player, vsComputer, winner, isDropping, showSettings])
+    }, [player, vsComputer, winner, isDropping, showSettings, showInfo])
 
 
     const cellSize = Math.min(
@@ -347,7 +349,14 @@ function Game() {
                     </div>
                 )
             }
-            {showSettings && (
+            {showInfo && <FeaturesInfo
+                onClose={()=> setShowInfo(false)}
+                onOpenSettings={()=>{
+                    setShowInfo(false);
+                    openSettings();
+                }}/>
+            }
+            {showSettings && !showInfo && (
                 <GameSettings
                     rows={rows}
                     setRows={setRows}
@@ -383,6 +392,7 @@ function Game() {
                         onClick={openSettings}
                         disabled={isDropping}
                         secondary={true}/>
+            <GameButton text="?" onClick={()=> setShowInfo(true)} secondary/>
 
         </div>
         </main>
