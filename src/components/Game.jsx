@@ -10,7 +10,7 @@ const MAX_CELL_SIZE = 70;
 const CELL_SPACING = 14;
 const SPACE_AROUND_BOARD = 350;
 const SIDE_SPACE = 80;
-const TURN_TIME = 20
+const TURN_TIME = 10
 const DROP_SPEED = 40;
 
 
